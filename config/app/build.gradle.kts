@@ -50,7 +50,7 @@ dependencies {
     implementation("com.google.android.material:material:1.14.0")
 
     // Import the Firebase BoM (see: https://firebase.google.com/docs/android/learn-more#bom)
-    implementation(platform("com.google.firebase:firebase-bom:35.2.0"))
+    implementation(platform("com.google.firebase:firebase-bom:35.3.0"))
 
     // Firebase Remote Config
     implementation("com.google.firebase:firebase-config")
