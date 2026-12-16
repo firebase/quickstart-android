@@ -66,7 +66,7 @@ In VS Code, open the `quickstart-android/dataconnect/dataconnect/moviedata_inser
  `Run (local)` button at the top of the file.
 
 If you’d like to confirm that the data was correctly inserted,
-open `quickstart-android/dataconnect/movie-connector/queries.gql` and run the `ListMovies` query.
+open `quickstart-android/dataconnect/dataconnect/movie-connector/queries.gql` and run the `ListMovies` query.
 
 ### 5. Running the app
 
