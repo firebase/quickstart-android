@@ -3,8 +3,8 @@ Firebase Cloud Messaging Quickstart
 
 The Firebase Cloud Messaging Android Quickstart app demonstrates registering
 an Android app for notifications and handling the receipt of a message.
-**InstanceID** allows easy registration while **FirebaseMessagingService** and **FirebaseInstanceIDService**
-enable token refreshes and message handling on the client.
+The app uses **FirebaseMessaging** to register with FCM. **FirebaseMessagingService**
+handles registration updates and incoming messages.
 
 Introduction
 ------------
@@ -39,26 +39,24 @@ Use Firebase console to send FCM messages to device or emulator.
 
 ## Send to a single device
 
-- From Firebase console Notification section, click **New Message**.
-- Enter the text of your message in the Message Text field.
-- Set the target to **Single Device**.
-- Check the logs for the **InstanceID** token, copy and paste it into the Firebase console Token field.
-  - If you cannot find the token in your logs, click on the **LOG TOKEN** button in the application and the token will
-  be logged in **logcat**.
-- Click on the **Send Message** button.
+- In the **Messaging** section of the Firebase console, create a notification campaign.
+- Enter the message text.
+- Select **Send test message**.
+- Copy the Firebase installation ID from the `FCM registration : <ID>` line in **logcat**.
+  - If you cannot find the ID, click **LOG REGISTRATION** in the app and check **logcat** again.
+- Paste the ID into the **Add a Firebase Installation ID or FCM registration token** field.
+- Select **Test**.
 - If your application is in the foreground you should see the incoming
   message printed in the logs. If it is in the background, a system notification should be
   displayed. When the notification is tapped, the application should return to the quickstart application.
 
 ## Send to a topic
 
-- From Firebase console Notification section, click **New Message**.
-- Enter the text of your message in the Message Text field.
-- Click on the **SUBSCRIBE TO NEWS** button to subscribe to the news topic.
-- Set the target to **Topic**.
-- Select the news topic from the list of topics ("news" in this sample). 
-  You must subscribe from the device or emulator before the topic will will be visible in the console.
-- Click on the **Send Message** button.
+- In the **Messaging** section of the Firebase console, create a notification campaign.
+- Enter the message text.
+- Click **SUBSCRIBE TO WEATHER** in the app.
+- When the `weather` topic appears in the console, select it as the campaign target.
+- Send the notification.
 - If your application is in the foreground you should see the incoming
   message printed in the logs. If it is in the background, a system notification should be
   displayed. When the notification is tapped, the application should return to the quickstart application.
@@ -99,10 +97,6 @@ versions use this settings in different ways: Android < N use this as background
 for the icon. Android >= N use this to color the icon and the app name.
 
 See the [docs](https://firebase.google.com/docs/cloud-messaging/android/receive#edit-the-app-manifest) for more.
-
-Result
------------
-<img src="app/src/screen.png" height="534" width="300"/>
 
 Support
 -------
